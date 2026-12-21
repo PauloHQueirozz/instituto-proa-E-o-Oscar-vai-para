@@ -1,38 +1,42 @@
-# 🏆 Oscar SQL Data Analysis
+# Oscar SQL Data Analysis
 
-Bem-vindo ao repositório de análise de dados históricos do Oscar! Este projeto explora quase 100 anos de premiações do cinema (1928 - 2026) utilizando queries avançadas em SQL para extrair insights, tendências e marcos históricos da indústria cinematográfica.
+Projeto acadêmico de investigação de dados de premiações do cinema por meio de consultas SQL. Os exercícios percorrem 14 níveis, desde seleção e filtragem até agregações e indicadores de análise.
 
-## 🎯 Sobre o Projeto
+## Tecnologias e conceitos
 
-O objetivo deste projeto é demonstrar proficiência em manipulação de banco de dados relacionais e análise de dados. Os desafios foram divididos em 14 níveis de complexidade, englobando desde queries básicas até agregações complexas e higienização de dados.
+- MySQL (dialeto utilizado pelos scripts).
+- Modelagem relacional e criação de tabelas (DDL).
+- Manipulação e limpeza de dados (DML).
+- Filtros, joins, subconsultas, agrupamentos e agregações.
+- Lógica condicional e conversões de tipos.
 
-## 🛠️ Tecnologias e Técnicas Utilizadas
+## Estrutura do repositório
 
-- **SGBD:** MySQL / PostgreSQL
-- **Data Definition Language (DDL):** Criação e alteração de estrutura de tabelas e tipos de dados.
-- **Data Manipulation Language (DML):** `INSERT`, `UPDATE` (higienização) e `DELETE`.
-- **Data Query Language (DQL):**
-  - Joins e Self-Joins.
-  - Funções de Agregação (`COUNT`, `SUM`, `AVG`).
-  - Subqueries e Common Table Expressions (CTEs).
-  - Conversões de tipos e lógicas condicionais (`CASE WHEN`).
+| Arquivo | Descrição |
+| --- | --- |
+| `setup.sql` | Criação do banco e da tabela de indicações; instruções para importar a base histórica |
+| `resolucao.sql` | Registros de exemplo e resolução dos 14 níveis de exercícios, incluindo indicadores finais |
 
-## 📂 Estrutura do Repositório
+## Como executar
 
-- `setup.sql`: Script de criação do banco de dados e da estrutura das tabelas.
-- `resolucao.sql`: Arquivo contendo todas as queries desenvolvidas para resolver os 14 níveis do desafio, incluindo inserts atualizados das cerimônias de 2025 e 2026.
+1. Crie uma instância de MySQL exclusiva para o exercício.
+2. Revise e execute `setup.sql`.
+3. Importe a base histórica disponibilizada pelo curso, caso tenha acesso a ela.
+4. Revise e execute as consultas de `resolucao.sql` por etapas.
 
-## 📊 Destaque: Dashboard Executivo (Nível 14)
+O arquivo histórico completo não está incluído neste repositório. A resolução contém registros adicionais referentes às cerimônias de 2025 e 2026, mas não substitui a base histórica. Os resultados dependem dos dados carregados e de sua validação.
 
-Como desafio final, foi criada uma única query de agregação capaz de gerar um dashboard executivo completo sobre toda a base histórica do Oscar:
+> O script também contém operações de alteração e atualização de dados. Utilize somente uma base de estudo descartável e não execute repetidamente os comandos de inserção sem verificar os registros.
 
-```sql
-SELECT 
-    (SELECT COUNT(*) FROM indicados_ao_oscar) AS total_indicacoes,
-    (SELECT COUNT(DISTINCT ano_cerimonia) FROM indicados_ao_oscar) AS total_cerimonias,
-    (SELECT COUNT(*) FROM indicados_ao_oscar WHERE vencedor = 1) AS total_vencedores,
-    (SELECT categoria FROM indicados_ao_oscar GROUP BY categoria ORDER BY COUNT(*) DESC LIMIT 1) AS categoria_com_mais_indicacoes,
-    (SELECT nome_filme FROM indicados_ao_oscar WHERE vencedor = 1 GROUP BY nome_filme ORDER BY COUNT(*) DESC LIMIT 1) AS filme_mais_premiado,
-    (SELECT nome_indicado FROM indicados_ao_oscar WHERE nome_indicado IS NOT NULL GROUP BY nome_indicado ORDER BY COUNT(*) DESC LIMIT 1) AS artista_mais_indicado,
-    (SELECT FLOOR(ano_cerimonia / 10) * 10 FROM indicados_ao_oscar GROUP BY FLOOR(ano_cerimonia / 10) * 10 ORDER BY COUNT(*) DESC LIMIT 1) AS decada_mais_premiacoes,
-    (SELECT COUNT(DISTINCT categoria) FROM indicados_ao_oscar) AS total_categorias_unicas;
+## Destaque — indicadores do desafio final
+
+A última consulta reúne indicadores como:
+
+- Total de indicações, cerimônias e vencedores.
+- Categorias com mais indicações.
+- Filme mais premiado e artista mais indicado na base.
+- Distribuição por década e número de categorias distintas.
+
+## Status
+
+Exercício acadêmico de SQL, não uma base oficial de premiações nem um dashboard visual publicado. A execução integral das consultas e a consistência dos dados ainda precisam ser verificadas em um ambiente MySQL de teste. A consulta do nível 12.7 também precisa de revisão de escopo das colunas antes da execução.
